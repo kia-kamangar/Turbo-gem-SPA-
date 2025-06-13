@@ -1,12 +1,19 @@
-<div id="<%= dom_id post %>">
-  <p>
-    <strong>Title:</strong>
+<% frame_id = dom_id(post, "title_turbo_frame") %>
+<%= form_with model: post, data: { turbo_frame: frame_id } do %>
+<%= turbo_frame_tag frame_id do %>
+  <h1>
     <%= post.title %>
-  </p>
+  </h1>  
+  <%= link_to "Edit Title", edit_post_path(post) %>
+<% end %>
+<% end %>
 
+<% frame_id = dom_id(post, "body_turbo_frame") %>
+<%= form_with model: post, data: { turbo_frame: frame_id } do %>
+<%= turbo_frame_tag frame_id do %>
   <p>
-    <strong>Body:</strong>
     <%= post.body %>
-  </p>
-
-</div>
+  </p>  
+  <%= link_to "Edit Body", edit_post_path(post) %>
+<% end %>
+<% end %>
